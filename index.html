@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3e9">
+  <meta name="description" content="A small pixel-art postcard delivery game on the University of Pennsylvania campus.">
+  <title>Locust Post · A Penn campus game</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="campus.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand">
+        <span class="postal-mark" aria-hidden="true"><i></i></span>
+        <div><h1>Locust <em>Post</em></h1><p>A postcard run through Penn’s campus.</p></div>
+      </div>
+      <div class="place">University of Pennsylvania<span>Philadelphia, PA</span></div>
+    </header>
+    <div class="game-layout">
+      <section class="playfield" aria-label="Campus game">
+        <div id="map" class="map">
+          <canvas id="campus" width="480" height="288" tabindex="0" aria-label="Campus map. Move the courier with the arrow keys or WASD. You can also activate a landmark to walk there." aria-describedby="controls">A map of Locust Walk and three postcard destinations.</canvas>
+          <div id="landmarks" class="landmarks"></div>
+          <div id="cover" class="cover" hidden>
+            <div class="cover-card">
+              <div class="cover-stamp" aria-hidden="true">✉</div>
+              <h2 id="cover-title"></h2><p id="cover-copy"></p>
+              <button id="cover-action" type="button" class="primary"></button>
+            </div>
+          </div>
+        </div>
+        <p id="controls" class="controls"><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> or <b>WASD</b> to move</span><span>Click or tap a path or landmark to walk there.</span></p>
+      </section>
+      <aside class="route-card" aria-labelledby="route-title">
+        <div class="airmail" aria-hidden="true"></div>
+        <div class="route-content">
+          <div class="route-heading"><h2 id="route-title">Postcard route</h2><span id="count">0 / 3</span></div>
+          <p id="status" class="status" aria-live="polite">Visit the three red mailboxes in any order.</p>
+          <ol id="stops" class="stops"></ol>
+          <div class="timing">
+            <div><span>Run time</span><strong id="clock">0:00</strong></div>
+            <div><span>Personal best</span><strong id="best">—</strong></div>
+          </div>
+          <button id="action" type="button" class="primary">Start run <span aria-hidden="true">→</span></button>
+        </div>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to play Locust Post.</noscript>
+  </main>
+</body>
+</html>
